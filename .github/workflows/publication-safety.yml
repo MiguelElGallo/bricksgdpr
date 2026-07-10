@@ -1,0 +1,23 @@
+name: Publication safety
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check the publishable tree
+        run: scripts/check_publication_safety.sh --tree
+      - name: Check reachable Git history
+        run: scripts/check_publication_safety.sh --history
